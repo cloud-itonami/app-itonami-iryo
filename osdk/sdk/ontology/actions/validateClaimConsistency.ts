@@ -11,11 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateClaimConsistency {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    drgCode: {
+      displayName: 'DrgCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    drgPoints: {
+      displayName: 'DrgPoints';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,29 +65,29 @@ export namespace validateClaimConsistency {
       nullable: false;
       type: 'string';
     };
-    rezeptKaisshi: {
-      displayName: 'RezeptKaisshi';
+    isFinalized: {
+      displayName: 'IsFinalized';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
     };
-    sanseiKubun: {
-      displayName: 'SanseiKubun';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sanseiTen: {
-      displayName: 'SanseiTen';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    shinryouKubunKubun: {
-      displayName: 'ShinryouKubunKubun';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalPoints: {
+      displayName: 'TotalPoints';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +101,21 @@ export namespace validateClaimConsistency {
       nullable: false;
       type: 'string';
     };
-    validationPassed: {
-      displayName: 'ValidationPassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Run validate cell checks to confirm billing consistency before submission.
+   * Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly drgCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly drgPoints: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,25 +125,23 @@ export namespace validateClaimConsistency {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rezeptKaisshi: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sanseiKubun: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sanseiTen: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shinryouKubunKubun?: ActionParam.PrimitiveType<'string'> | null;
+    readonly totalPoints: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run validate cell checks to confirm billing consistency before submission.
+     * Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateClaimConsistency.Params,
@@ -132,30 +156,33 @@ export namespace validateClaimConsistency {
 }
 
 /**
- * Run validate cell checks to confirm billing consistency before submission.
+ * Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} drgCode
+ * @param {ActionParam.PrimitiveType<"double">} drgPoints
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} rezeptKaisshi
- * @param {ActionParam.PrimitiveType<"string">} sanseiKubun
- * @param {ActionParam.PrimitiveType<"integer">} sanseiTen
- * @param {ActionParam.PrimitiveType<"string">} [shinryouKubunKubun]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} totalPoints
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [validationPassed]
  */
 export interface validateClaimConsistency extends ActionDefinition<validateClaimConsistency.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateClaimConsistency';
-    description: 'Run validate cell checks to confirm billing consistency before submission.';
-    displayName: '算定整合性検証';
+    description: 'Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.';
+    displayName: 'Validate Claim Consistency';
     modifiedEntities: {
       RezeptSanseiRecord: {
         created: true;

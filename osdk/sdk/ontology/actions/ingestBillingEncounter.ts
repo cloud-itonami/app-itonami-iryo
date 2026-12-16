@@ -11,14 +11,38 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestBillingEncounter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    byoinShusokushitsu: {
-      displayName: 'ByoinShusokushitsu';
+    admissionDate: {
+      displayName: 'AdmissionDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    bedOccupancyDays: {
+      displayName: 'BedOccupancyDays';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentCapabilityUri: {
+      displayName: 'ConsentCapabilityUri';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dischargeDate: {
+      displayName: 'DischargeDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,28 +71,22 @@ export namespace ingestBillingEncounter {
       nullable: false;
       type: 'string';
     };
-    phiFreeGatePassed: {
-      displayName: 'PhiFreeGatePassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    shinryouKaisshi: {
-      displayName: 'ShinryouKaisshi';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    shinryouKarteId: {
-      displayName: 'ShinryouKarteId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shinryouKubun: {
-      displayName: 'ShinryouKubun';
+    patientId: {
+      displayName: 'PatientId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,20 @@ export namespace ingestBillingEncounter {
   };
 
   /**
-   * Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.
+   * Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.
    */
   export interface Params {
-    readonly byoinShusokushitsu: ActionParam.PrimitiveType<'string'>;
+    readonly admissionDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly bedOccupancyDays?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentCapabilityUri?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dischargeDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +127,11 @@ export namespace ingestBillingEncounter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly phiFreeGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shinryouKaisshi: ActionParam.PrimitiveType<'timestamp'>;
+    readonly patientId: ActionParam.PrimitiveType<'string'>;
 
-    readonly shinryouKarteId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly shinryouKubun: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace ingestBillingEncounter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.
+     * Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestBillingEncounter.Params,
@@ -132,30 +156,33 @@ export namespace ingestBillingEncounter {
 }
 
 /**
- * Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.
+ * Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} byoinShusokushitsu
+ * @param {ActionParam.PrimitiveType<"timestamp">} admissionDate
+ * @param {ActionParam.PrimitiveType<"integer">} [bedOccupancyDays]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [consentCapabilityUri]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} dischargeDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [phiFreeGatePassed]
- * @param {ActionParam.PrimitiveType<"timestamp">} shinryouKaisshi
- * @param {ActionParam.PrimitiveType<"string">} [shinryouKarteId]
- * @param {ActionParam.PrimitiveType<"string">} shinryouKubun
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} patientId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestBillingEncounter extends ActionDefinition<ingestBillingEncounter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestBillingEncounter';
-    description: 'Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.';
-    displayName: '請求受理';
+    description: 'Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.';
+    displayName: 'Ingest Billing Encounter';
     modifiedEntities: {
       NyushaIryouEncounter: {
         created: true;

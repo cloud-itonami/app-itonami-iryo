@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-iryo")
   (:iri-base "https://itonami.cloud/ns/iryo-rezept-billing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :iryo-rezept-billing/NyushaIryouEncounter
     (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/shinryouKubun :iryo-rezept-billing/shinryouKaisshi :iryo-rezept-billing/byoinShusokushitsu :iryo-rezept-billing/shinryouKarteId :iryo-rezept-billing/phiFreeGatePassed])
-    (:invariant "RezeptSanseiRecord.sanseiTen == sum(RezeptLineItem.sanseiTen) for all linked line items")
-    (:meaning "Domain invariant enforcing that total points equal the sum of all line item points"))
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/patientId :iryo-rezept-billing/admissionDate :iryo-rezept-billing/dischargeDate :iryo-rezept-billing/bedOccupancyDays :iryo-rezept-billing/consentCapabilityUri])
+    (:invariant "An encounter must have both admissionDate and dischargeDate set, and bedOccupancyDays must be non-negative.")
+    (:meaning "Clinical episode boundary"))
 
   (class :iryo-rezept-billing/RezeptSanseiRecord
     (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/sanseiTen :iryo-rezept-billing/sanseiKubun :iryo-rezept-billing/rezeptKaisshi :iryo-rezept-billing/shinryouKubunKubun :iryo-rezept-billing/validationPassed])
-    (:invariant "NyushaIryouEncounter.phiFreeGatePassed must be true before any RezeptSanseiRecord is created")
-    (:meaning "Domain invariant ensuring no PHI leaks through the billing hand-off boundary"))
-
-  (class :iryo-rezept-billing/RecedenDenShinsei
-    (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
-    (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/recedenShurui :iryo-rezept-billing/shinseiShasuu :iryo-rezept-billing/shinseiKaisshi :iryo-rezept-billing/shinseiStatus :iryo-rezept-billing/operatorGated])
-    (:invariant "RecedenDenShinsei.operatorGated must be true before status transitions to 'sent'")
-    (:meaning "Domain invariant requiring operator approval before electronic claim submission"))
-
-  (class :iryo-rezept-billing/HoshouKikanShinsei
-    (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
-    (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/hoshouKikanShurui :iryo-rezept-billing/shinseiKakushiki :iryo-rezept-billing/shinseiKaisshi :iryo-rezept-billing/shinseiStatus])
-    (:invariant "KarteHandoffRecord.consentVerified must be true before NyushaIryouEncounter is produced")
-    (:meaning "Domain invariant ensuring consent capability is verified before PHI access"))
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/totalPoints :iryo-rezept-billing/drgCode :iryo-rezept-billing/drgPoints :iryo-rezept-billing/computedAt :iryo-rezept-billing/isFinalized])
+    (:invariant "totalPoints must equal the sum of linePoints across all associated RezeptLineItems; validationDigest must be set before isFinalized becomes")
+    (:meaning "Billing computation artifact"))
 
   (class :iryo-rezept-billing/RezeptLineItem
     (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/shinryouKubunCode :iryo-rezept-billing/sanseiTen :iryo-rezept-billing/shinryouKaisshi :iryo-rezept-billing/yakuhinKubun :iryo-rezept-billing/shuuryouKaisuu])
-    (:invariant "RecedenDenShinsei.shinseiStatus transitions only: pending -> sent -> accepted|rejected (no backward transitions)")
-    (:meaning "Domain invariant enforcing monotonic claim status transitions"))
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/shishiCode :iryo-rezept-billing/linePoints :iryo-rezept-billing/quantity :iryo-rezept-billing/unitPrice :iryo-rezept-billing/drugTenCount])
+    (:invariant "linePoints must equal quantity multiplied by unitPrice; drugTenCount must be non-negative when shishiCode indicates a prescription drug.")
+    (:meaning "Fee detail atom"))
+
+  (class :iryo-rezept-billing/RecedenDenShinsei
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iryo-rezept-billing/entityId)
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/claimFormat :iryo-rezept-billing/submittedAt :iryo-rezept-billing/payerInstitutionCode :iryo-rezept-billing/claimStatus :iryo-rezept-billing/isRetryEligible])
+    (:invariant "claimFormat must be one of IR/RE/HO/SY/SI/IY/TO; submittedAt must be set only when claimStatus is not PENDING.")
+    (:meaning "Electronic claim envelope"))
+
+  (class :iryo-rezept-billing/HoshouKikanShinsei
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iryo-rezept-billing/entityId)
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/institutionCode :iryo-rezept-billing/institutionName :iryo-rezept-billing/coverageType :iryo-rezept-billing/acceptsDrg :iryo-rezept-billing/registeredAt])
+    (:invariant "institutionCode must be unique across all registered payer institutions; acceptsDrg must be true for claims with a non-null drgCode to be su")
+    (:meaning "Payer authority"))
 
   (class :iryo-rezept-billing/KarteHandoffRecord
     (:extends [:kotoba/Resource])
-    (:implements [:iryo-rezept-billing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iryo-rezept-billing/entityId)
-    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/didUri :iryo-rezept-billing/atUri :iryo-rezept-billing/consentCapabilityUri :iryo-rezept-billing/handoffKaisshi :iryo-rezept-billing/consentVerified])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A billing hand-off record from karute EMR containing DID/AT-URI and consent capability verification."))
+    (:required [:iryo-rezept-billing/entityId :iryo-rezept-billing/sourceDid :iryo-rezept-billing/atUri :iryo-rezept-billing/consentVerified :iryo-rezept-billing/handoffTimestamp :iryo-rezept-billing/phiFreeGatePassed])
+    (:invariant "phiFreeGatePassed must be true before consentVerified can be set; sourceDid and atUri must both be non-null for a valid handoff.")
+    (:meaning "PHI boundary gate"))
 
-  (relation :iryo-rezept-billing/encounterHasRezeptRecord
+  (relation :iryo-rezept-billing/encounterHasSanseiRecord
     (:from :iryo-rezept-billing/NyushaIryouEncounter)
     (:to :iryo-rezept-billing/RezeptSanseiRecord)
     (:foreign-key :iryo-rezept-billing/entityId))
 
-  (relation :iryo-rezept-billing/rezeptRecordHasLineItems
+  (relation :iryo-rezept-billing/sanseiRecordHasLineItems
     (:from :iryo-rezept-billing/RezeptSanseiRecord)
     (:to :iryo-rezept-billing/RezeptLineItem)
     (:foreign-key :iryo-rezept-billing/entityId))
 
-  (relation :iryo-rezept-billing/rezeptRecordSubmittedToPayer
+  (relation :iryo-rezept-billing/sanseiRecordSubmittedAsClaim
     (:from :iryo-rezept-billing/RezeptSanseiRecord)
+    (:to :iryo-rezept-billing/RecedenDenShinsei)
+    (:foreign-key :iryo-rezept-billing/entityId))
+
+  (relation :iryo-rezept-billing/claimSubmittedToPayer
+    (:from :iryo-rezept-billing/RecedenDenShinsei)
     (:to :iryo-rezept-billing/HoshouKikanShinsei)
     (:foreign-key :iryo-rezept-billing/entityId))
 
-  (relation :iryo-rezept-billing/handoffProducesEncounter
+  (relation :iryo-rezept-billing/handoffProducedEncounter
     (:from :iryo-rezept-billing/KarteHandoffRecord)
     (:to :iryo-rezept-billing/NyushaIryouEncounter)
     (:foreign-key :iryo-rezept-billing/entityId))
 
-  (relation :iryo-rezept-billing/recedenSubmissionForRecord
-    (:from :iryo-rezept-billing/RezeptSanseiRecord)
-    (:to :iryo-rezept-billing/RecedenDenShinsei)
-    (:foreign-key :iryo-rezept-billing/entityId))
+  (cross-relation :iryo-rezept-billing/iryoRezeptBillingToRepositoryAnchor
+    (:from :iryo-rezept-billing/NyushaIryouEncounter)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :iryo-rezept-billing/repositoryAnchorId))
+
+  (cross-relation :iryo-rezept-billing/iryoRezeptBillingToCanonicalParent
+    (:from :iryo-rezept-billing/NyushaIryouEncounter)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :iryo-rezept-billing/canonicalTargetId))
 
   (action :iryo-rezept-billing/ingest-billing-encounter
     (:target :iryo-rezept-billing/NyushaIryouEncounter)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record."))
+    (:meaning "Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record."))
 
   (action :iryo-rezept-billing/compute-rezept-points
     (:target :iryo-rezept-billing/RezeptSanseiRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Calculate medical fee points for an encounter using the rezept cell engine."))
+    (:meaning "Compute medical fee points (点数) for a billing record by aggregating line items and applying DRG classification rules."))
 
   (action :iryo-rezept-billing/generate-receden-claim
     (:target :iryo-rezept-billing/RecedenDenShinsei)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate an electronic claim (レセ電) from a validated claim record for online submission."))
-
-  (action :iryo-rezept-billing/submit-drg-claim
-    (:target :iryo-rezept-billing/RecedenDenShinsei)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Submit a DRG claim to the payer institution via operator-gated transmission."))
+    (:meaning "Generate an electronic claim (レセ電) in the specified format (IR/RE/HO/SY/SI/IY/TO) from a finalized Sansei record."))
 
   (action :iryo-rezept-billing/validate-claim-consistency
     (:target :iryo-rezept-billing/RezeptSanseiRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run validate cell checks to confirm billing consistency before submission."))
+    (:meaning "Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent."))
 
   (action :iryo-rezept-billing/register-payer-institution
     (:target :iryo-rezept-billing/HoshouKikanShinsei)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new payer institution (基金/国保連) for claim submission routing."))
+    (:meaning "Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration."))
+
+  (action :iryo-rezept-billing/submit-drg-claim
+    (:target :iryo-rezept-billing/RecedenDenShinsei)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a DRG-based claim to the designated payer institution, updating claim status and triggering retry logic if needed."))
 
 )

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iryo-v1",
   "ontologyApiName": "cloudItonamiAppItonamiIryo",
-  "ontologySha256": "32695db5a509d1fc7956e3a7f0764d10a51a9e9c7feecb58742049c34e54b842",
-  "ontologyMetadataSha256": "8ca93d8704f9db348011a074e684bce6ce74b986f98d3d32d6e57169fd5b1984",
-  "sdkTreeSha256": "d7bcbfbf9abe1c80bdb3c002903079435e64dfce3bce6b5b2255d45005ccc3dd",
-  "fileCount": 20,
+  "ontologySha256": "63130878e54b8b94e9bce9bee5cca2592760f196fa288d17de44d3cb5f45e914",
+  "ontologyMetadataSha256": "fba12a5d44f49822f7077707877ab6652cff6cb50b6c15d02f523ed5b0aa3786",
+  "sdkTreeSha256": "d7ff9beb93f704dc3f59422e9d5619af9838db9fe2da03383d7ea7adb04cc61a",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "8392913f7143da761a209f27011bfeed95c9d2e6d9bfebaf9c6f99cba15737c1"
+      "sha256": "e99966d40d183941e73228f526648819129f68f80300836f5d123d86afde6470"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/computeRezeptPoints.ts",
-      "sha256": "ff6d0cc9fcbc490f8b04a89ff4aa6f700650de6593b4c5617fe4759913aaf980"
+      "sha256": "b48ebf9f8b7b8451fccf4f69a65bc935b407182b1d8d5b5d0323ad224ada0747"
     },
     {
       "path": "sdk/ontology/actions/generateRecedenClaim.ts",
-      "sha256": "ec9ce5dd13038289fd86b689f8d8c920cb10d70a09a6ee58900f612524b1c09d"
+      "sha256": "9583b71e1067c2ea5484212953cdc3d492fcaa0535d7b6f65fac5a050f3d8713"
     },
     {
       "path": "sdk/ontology/actions/ingestBillingEncounter.ts",
-      "sha256": "7baaa0f33e5434c113a4612e3766197127bcc564ed6306c1d2b68f69d3b17ff7"
+      "sha256": "992ebeea471b620a7aa686e8a22c5254fdd7dbfc136b57baa5dfdc9a51353aba"
     },
     {
       "path": "sdk/ontology/actions/registerPayerInstitution.ts",
-      "sha256": "ba543c2664b3dbd78d85343df67d5253aa7939b081ee0b99b490a11d7f734a3b"
+      "sha256": "30fe8670449d9da801c0482d41d72d45ea1c903c34301285bfa2afbfc8872d97"
     },
     {
       "path": "sdk/ontology/actions/submitDrgClaim.ts",
-      "sha256": "bfe432f4399e51c03d04383a59945ba251a064f6a908bd36a939bfacd96f3b18"
+      "sha256": "70215883d01b87db80e2312de4464895b18e2339cb3a6c869ca4f950f7aac272"
     },
     {
       "path": "sdk/ontology/actions/validateClaimConsistency.ts",
-      "sha256": "60c79e8f4a4bca079ba8267f3db8a704b5a9d942ffe20d0c75ba91417db8bb3a"
+      "sha256": "857af03fa2a33113806877ab78147eb2a903cfe6366925d1ba9eb7e0dd86f34f"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "5f27a499f555482221567d4a01cbc2472dac13dc117f50147a7f54e1aa770b58"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "55462344e705f3c097024b554d0d714b07025ff6b9c6b4306ebe5c747df6c720"
+      "sha256": "f2f9a498ea42f1e13bc624f3a1d92a3a0fca65c853d63a254ffefa55d4620d81"
     },
     {
       "path": "sdk/ontology/objects/HoshouKikanShinsei.ts",
-      "sha256": "5a6d8474db2644a0f9acc6c713442cc2d7d07c71b1cf6f4fcfbdda4ee3c8af03"
+      "sha256": "5b29d600b1eacb389affb4207db6df9cfdead270bb2993d8b14407240d9ffaea"
     },
     {
       "path": "sdk/ontology/objects/KarteHandoffRecord.ts",
-      "sha256": "26fcef32a325dd53be784c8a6a7a246d5ffd2fdb639da0a275414514e8eda1b3"
+      "sha256": "e8158888f1e3df0b2068964141d7fc8db8ff3701a7dcdcdce684a810769854a9"
     },
     {
       "path": "sdk/ontology/objects/NyushaIryouEncounter.ts",
-      "sha256": "90f1e6276cb7f3f299a251357677fcea8f230c82e4b8dc786d6ac44caa108053"
+      "sha256": "3f4484a38863d651216d2321b2bfe2592747c1a7db7628c53ff192b12240ebaf"
     },
     {
       "path": "sdk/ontology/objects/RecedenDenShinsei.ts",
-      "sha256": "1f51282ad6f0277c3896cd9333778d5763b5cc434734dd5a289f9a500099af76"
+      "sha256": "073e09efa098da109df60241274cd73afc34c1404d959faa049744c50073a135"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "b9b22f14d1e3a69b250871e3f5ee3144f1cf3113832f866a23c30825e5e2e329"
     },
     {
       "path": "sdk/ontology/objects/RezeptLineItem.ts",
-      "sha256": "0aca97b13490123099bf45128147bd8cfa9b4b032c5ebc19e33c7fbcbb26694b"
+      "sha256": "f7c12dfaabdfcf39d21a47cdd2ad5198724eaf03b7e0ae0b3f7bd0bfe56ad25c"
     },
     {
       "path": "sdk/ontology/objects/RezeptSanseiRecord.ts",
-      "sha256": "66abc770c299b1aefb1cda3527907d977c405ab45ba42c7a662893ec3112fcee"
+      "sha256": "43801be7c0599256bb6904155eb744d8d835ef7ee75feec0cc8736ecd48f12b1"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "747b893f1e91c46667d050d14dc4ec15ff1d0223388dc62208fac914e82b329b"
     },
     {
       "path": "sdk/ontology/queries.ts",

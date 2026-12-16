@@ -17,30 +17,45 @@ import type {
 
 export namespace RezeptLineItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'drugTenCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sanseiTen'
-    | 'shinryouKaisshi'
-    | 'shinryouKubunCode'
-    | 'shuuryouKaisuu'
+    | 'linePoints'
+    | 'ontologyVerificationState'
+    | 'quantity'
+    | 'repositoryAnchorId'
+    | 'shishiCode'
+    | 'unitPrice'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'yakuhinKubun';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentClaimRecord: $SingleLinkAccessor<RezeptSanseiRecord>;
+    readonly sanseiRecord: $SingleLinkAccessor<RezeptSanseiRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrugTenCount'
+     */
+    readonly drugTenCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +83,39 @@ export namespace RezeptLineItem {
     /**
      *   property status: active
      *
-     *   display name: 'SanseiTen'
+     *   display name: 'LinePoints'
      */
-    readonly sanseiTen: $PropType['integer'] | undefined;
+    readonly linePoints: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinryouKaisshi'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shinryouKaisshi: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinryouKubunCode'
+     *   display name: 'Quantity'
      */
-    readonly shinryouKubunCode: $PropType['string'] | undefined;
+    readonly quantity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShuuryouKaisuu'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shuuryouKaisuu: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShishiCode'
+     */
+    readonly shishiCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitPrice'
+     */
+    readonly unitPrice: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace RezeptLineItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YakuhinKubun'
-     */
-    readonly yakuhinKubun: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +158,8 @@ export interface RezeptLineItem extends $ObjectTypeDefinition {
     strictProps: RezeptLineItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RezeptLineItem';
-    description: 'An individual line item within a claim record representing a single billable service, drug, or procedure.';
-    displayName: 'レセプト明細';
+    description: 'Individual billing line item (診療報酬明細) within a Sansei record, representing a specific medical procedure, drug, or service.';
+    displayName: 'Rezept Line Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface RezeptLineItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentClaimRecord: $ObjectMetadata.Link<RezeptSanseiRecord, false>;
+      sanseiRecord: $ObjectMetadata.Link<RezeptSanseiRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface RezeptLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrugTenCount'
+       */
+      drugTenCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +224,39 @@ export interface RezeptLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SanseiTen'
+       *   display name: 'LinePoints'
        */
-      sanseiTen: $PropertyDef<'integer', 'nullable', 'single'>;
+      linePoints: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinryouKaisshi'
+       *   display name: 'OntologyVerificationState'
        */
-      shinryouKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinryouKubunCode'
+       *   display name: 'Quantity'
        */
-      shinryouKubunCode: $PropertyDef<'string', 'nullable', 'single'>;
+      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShuuryouKaisuu'
+       *   display name: 'RepositoryAnchorId'
        */
-      shuuryouKaisuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShishiCode'
+       */
+      shishiCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitPrice'
+       */
+      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface RezeptLineItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YakuhinKubun'
-       */
-      yakuhinKubun: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RezeptLineItem';
     status: 'ACTIVE';

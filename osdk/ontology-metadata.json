@@ -2,8 +2,8 @@
   "actionTypes": {
     "compute-rezept-points": {
       "apiName": "compute-rezept-points",
-      "description": "Calculate medical fee points for an encounter using the rezept cell engine.",
-      "displayName": "レセプト算定",
+      "description": "Compute medical fee points (点数) for a billing record by aggregating line items and applying DRG classification rules.",
+      "displayName": "Compute Rezept Points",
       "operations": [
         {
           "objectTypeApiName": "RezeptSanseiRecord",
@@ -11,12 +11,48 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "drgCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DrgCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "drgPoints": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DrgPoints",
           "required": true,
           "typeClasses": []
         },
@@ -100,40 +136,40 @@
             }
           }
         },
-        "rezeptKaisshi": {
+        "isFinalized": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RezeptKaisshi",
-          "required": true,
-          "typeClasses": []
-        },
-        "sanseiKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SanseiKubun",
-          "required": true,
-          "typeClasses": []
-        },
-        "sanseiTen": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SanseiTen",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinryouKubunKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShinryouKubunKubun",
+          "displayName": "IsFinalized",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalPoints": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalPoints",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validationPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ValidationPassed",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.compute-rezept-points",
@@ -169,8 +196,8 @@
     },
     "generate-receden-claim": {
       "apiName": "generate-receden-claim",
-      "description": "Generate an electronic claim (レセ電) from a validated claim record for online submission.",
-      "displayName": "レセ電生成",
+      "description": "Generate an electronic claim (レセ電) in the specified format (IR/RE/HO/SY/SI/IY/TO) from a finalized Sansei record.",
+      "displayName": "Generate Receden Claim",
       "operations": [
         {
           "objectTypeApiName": "RecedenDenShinsei",
@@ -178,6 +205,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimFormat",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,49 +321,49 @@
             }
           }
         },
-        "operatorGated": {
+        "isRetryEligible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "OperatorGated",
+          "displayName": "IsRetryEligible",
           "required": false,
           "typeClasses": []
         },
-        "recedenShurui": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecedenShurui",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payerInstitutionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayerInstitutionCode",
           "required": true,
           "typeClasses": []
         },
-        "shinseiKaisshi": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShinseiKaisshi",
+          "displayName": "SubmittedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "shinseiShasuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShinseiShasuu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinseiStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShinseiStatus",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,8 +390,8 @@
     },
     "ingest-billing-encounter": {
       "apiName": "ingest-billing-encounter",
-      "description": "Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.",
-      "displayName": "請求受理",
+      "description": "Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.",
+      "displayName": "Ingest Billing Encounter",
       "operations": [
         {
           "objectTypeApiName": "NyushaIryouEncounter",
@@ -345,13 +399,40 @@
         }
       ],
       "parameters": {
-        "byoinShusokushitsu": {
+        "admissionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AdmissionDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "bedOccupancyDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BedOccupancyDays",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ByoinShusokushitsu",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentCapabilityUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentCapabilityUri",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -360,6 +441,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dischargeDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DischargeDate",
           "required": true,
           "typeClasses": []
         },
@@ -443,40 +533,31 @@
             }
           }
         },
-        "phiFreeGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PhiFreeGatePassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "shinryouKaisshi": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShinryouKaisshi",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinryouKarteId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShinryouKarteId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shinryouKubun": {
+        "patientId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShinryouKubun",
+          "displayName": "PatientId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,8 +584,8 @@
     },
     "register-payer-institution": {
       "apiName": "register-payer-institution",
-      "description": "Register a new payer institution (基金/国保連) for claim submission routing.",
-      "displayName": "保険者機関登録",
+      "description": "Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.",
+      "displayName": "Register Payer Institution",
       "operations": [
         {
           "objectTypeApiName": "HoshouKikanShinsei",
@@ -512,6 +593,33 @@
         }
       ],
       "parameters": {
+        "acceptsDrg": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AcceptsDrg",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CoverageType",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,39 +709,48 @@
             }
           }
         },
-        "hoshouKikanShurui": {
+        "institutionCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoshouKikanShurui",
+          "displayName": "InstitutionCode",
           "required": true,
           "typeClasses": []
         },
-        "shinseiKaisshi": {
+        "institutionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InstitutionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShinseiKaisshi",
-          "required": true,
+          "displayName": "RegisteredAt",
+          "required": false,
           "typeClasses": []
         },
-        "shinseiKakushiki": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShinseiKakushiki",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinseiStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShinseiStatus",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,8 +778,8 @@
     },
     "submit-drg-claim": {
       "apiName": "submit-drg-claim",
-      "description": "Submit a DRG claim to the payer institution via operator-gated transmission.",
-      "displayName": "DRG請求送信",
+      "description": "Submit a DRG-based claim to the designated payer institution, updating claim status and triggering retry logic if needed.",
+      "displayName": "Submit DRG Claim",
       "operations": [
         {
           "objectTypeApiName": "RecedenDenShinsei",
@@ -670,6 +787,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimFormat",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,49 +903,49 @@
             }
           }
         },
-        "operatorGated": {
+        "isRetryEligible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "OperatorGated",
+          "displayName": "IsRetryEligible",
           "required": false,
           "typeClasses": []
         },
-        "recedenShurui": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecedenShurui",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payerInstitutionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayerInstitutionCode",
           "required": true,
           "typeClasses": []
         },
-        "shinseiKaisshi": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShinseiKaisshi",
+          "displayName": "SubmittedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "shinseiShasuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShinseiShasuu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinseiStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShinseiStatus",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -828,8 +972,8 @@
     },
     "validate-claim-consistency": {
       "apiName": "validate-claim-consistency",
-      "description": "Run validate cell checks to confirm billing consistency before submission.",
-      "displayName": "算定整合性検証",
+      "description": "Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.",
+      "displayName": "Validate Claim Consistency",
       "operations": [
         {
           "objectTypeApiName": "RezeptSanseiRecord",
@@ -837,12 +981,48 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "drgCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DrgCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "drgPoints": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DrgPoints",
           "required": true,
           "typeClasses": []
         },
@@ -926,40 +1106,40 @@
             }
           }
         },
-        "rezeptKaisshi": {
+        "isFinalized": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RezeptKaisshi",
-          "required": true,
-          "typeClasses": []
-        },
-        "sanseiKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SanseiKubun",
-          "required": true,
-          "typeClasses": []
-        },
-        "sanseiTen": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SanseiTen",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinryouKubunKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShinryouKubunKubun",
+          "displayName": "IsFinalized",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalPoints": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalPoints",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -979,15 +1159,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validationPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ValidationPassed",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.validate-claim-consistency",
@@ -996,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-iryo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HoshouKikanShinsei": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,12 +1278,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "receivingPayer",
+          "apiName": "claimSubmission",
           "cardinality": "ONE",
-          "displayName": "receivingPayer",
+          "displayName": "claimSubmission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RezeptSanseiRecord.rezept-record-submitted-to-payer.HoshouKikanShinsei",
-          "objectTypeApiName": "RezeptSanseiRecord",
+          "linkTypeRid": "ri.RecedenDenShinsei.claim-submitted-to-payer.HoshouKikanShinsei",
+          "objectTypeApiName": "RecedenDenShinsei",
           "status": "ACTIVE"
         }
       ],
@@ -1128,8 +1291,8 @@
         "aliases": [],
         "apiName": "HoshouKikanShinsei",
         "datasources": [],
-        "description": "A payer institution (基金, 国保連, 社会保険) that receives electronic claim submissions.",
-        "displayName": "保険者機関",
+        "description": "Registered payer institution (保険者) with coverage rules, claim acceptance criteria, and DRG payment policies.",
+        "displayName": "Hoshou Kikan Shinsei (Payer Institution)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1138,6 +1301,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "acceptsDrg": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AcceptsDrg",
+            "rid": "ri.HoshouKikanShinsei.acceptsDrg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HoshouKikanShinsei.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CoverageType",
+            "rid": "ri.HoshouKikanShinsei.coverageType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1198,48 +1397,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hoshouKikanShurui": {
+          "institutionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HoshouKikanShurui",
-            "rid": "ri.HoshouKikanShinsei.hoshouKikanShurui",
+            "displayName": "InstitutionCode",
+            "rid": "ri.HoshouKikanShinsei.institutionCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinseiKaisshi": {
+          "institutionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InstitutionName",
+            "rid": "ri.HoshouKikanShinsei.institutionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HoshouKikanShinsei.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ShinseiKaisshi",
-            "rid": "ri.HoshouKikanShinsei.shinseiKaisshi",
+            "displayName": "RegisteredAt",
+            "rid": "ri.HoshouKikanShinsei.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinseiKakushiki": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShinseiKakushiki",
-            "rid": "ri.HoshouKikanShinsei.shinseiKakushiki",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinseiStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShinseiStatus",
-            "rid": "ri.HoshouKikanShinsei.shinseiStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HoshouKikanShinsei.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1280,7 +1491,7 @@
     "KarteHandoffRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1289,10 +1500,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedEncounters",
+          "apiName": "encounters",
           "cardinality": "MANY",
-          "displayName": "producedEncounters",
-          "linkTypeRid": "ri.KarteHandoffRecord.handoff-produces-encounter.NyushaIryouEncounter",
+          "displayName": "encounters",
+          "linkTypeRid": "ri.KarteHandoffRecord.handoff-produced-encounter.NyushaIryouEncounter",
           "objectTypeApiName": "NyushaIryouEncounter",
           "status": "ACTIVE"
         }
@@ -1301,8 +1512,8 @@
         "aliases": [],
         "apiName": "KarteHandoffRecord",
         "datasources": [],
-        "description": "A billing hand-off record from karute EMR containing DID/AT-URI and consent capability verification.",
-        "displayName": "カルテ受領記録",
+        "description": "Billing hand-off record from karute EMR to iryo, carrying DID/AT-URI references and consent capability verification status.",
+        "displayName": "Karute Handoff Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1323,12 +1534,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentCapabilityUri": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsentCapabilityUri",
-            "rid": "ri.KarteHandoffRecord.consentCapabilityUri",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KarteHandoffRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1353,18 +1564,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.KarteHandoffRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidUri",
-            "rid": "ri.KarteHandoffRecord.didUri",
             "status": {
               "type": "active"
             },
@@ -1419,12 +1618,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffKaisshi": {
+          "handoffTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HandoffKaisshi",
-            "rid": "ri.KarteHandoffRecord.handoffKaisshi",
+            "displayName": "HandoffTimestamp",
+            "rid": "ri.KarteHandoffRecord.handoffTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KarteHandoffRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phiFreeGatePassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PhiFreeGatePassed",
+            "rid": "ri.KarteHandoffRecord.phiFreeGatePassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KarteHandoffRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceDid",
+            "rid": "ri.KarteHandoffRecord.sourceDid",
             "status": {
               "type": "active"
             },
@@ -1465,7 +1712,7 @@
     "NyushaIryouEncounter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1474,20 +1721,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "rezeptRecords",
+          "apiName": "sanseiRecords",
           "cardinality": "MANY",
-          "displayName": "rezeptRecords",
-          "linkTypeRid": "ri.NyushaIryouEncounter.encounter-has-rezept-record.RezeptSanseiRecord",
+          "displayName": "sanseiRecords",
+          "linkTypeRid": "ri.NyushaIryouEncounter.encounter-has-sansei-record.RezeptSanseiRecord",
           "objectTypeApiName": "RezeptSanseiRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceHandoff",
+          "apiName": "handoffRecord",
           "cardinality": "ONE",
-          "displayName": "sourceHandoff",
+          "displayName": "handoffRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KarteHandoffRecord.handoff-produces-encounter.NyushaIryouEncounter",
+          "linkTypeRid": "ri.KarteHandoffRecord.handoff-produced-encounter.NyushaIryouEncounter",
           "objectTypeApiName": "KarteHandoffRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iryo-rezept-billing-to-repository-anchor.NyushaIryouEncounter",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iryo-rezept-billing-to-canonical-parent.NyushaIryouEncounter",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1495,8 +1760,8 @@
         "aliases": [],
         "apiName": "NyushaIryouEncounter",
         "datasources": [],
-        "description": "A clinical encounter record ingested from karute EMR billing hand-off, representing a patient visit eligible for fee calculation.",
-        "displayName": "入院外来診療記録",
+        "description": "A hospitalization encounter ingested from karute EMR billing hand-off, representing the clinical episode eligible for レセプト computation.",
+        "displayName": "Inpatient Medical Encounter",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1505,12 +1770,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "byoinShusokushitsu": {
+          "admissionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AdmissionDate",
+            "rid": "ri.NyushaIryouEncounter.admissionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bedOccupancyDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BedOccupancyDays",
+            "rid": "ri.NyushaIryouEncounter.bedOccupancyDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ByoinShusokushitsu",
-            "rid": "ri.NyushaIryouEncounter.byoinShusokushitsu",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NyushaIryouEncounter.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentCapabilityUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentCapabilityUri",
+            "rid": "ri.NyushaIryouEncounter.consentCapabilityUri",
             "status": {
               "type": "active"
             },
@@ -1523,6 +1824,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.NyushaIryouEncounter.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dischargeDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DischargeDate",
+            "rid": "ri.NyushaIryouEncounter.dischargeDate",
             "status": {
               "type": "active"
             },
@@ -1577,48 +1890,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phiFreeGatePassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PhiFreeGatePassed",
-            "rid": "ri.NyushaIryouEncounter.phiFreeGatePassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinryouKaisshi": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShinryouKaisshi",
-            "rid": "ri.NyushaIryouEncounter.shinryouKaisshi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinryouKarteId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShinryouKarteId",
-            "rid": "ri.NyushaIryouEncounter.shinryouKarteId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NyushaIryouEncounter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinryouKubun": {
+          "patientId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShinryouKubun",
-            "rid": "ri.NyushaIryouEncounter.shinryouKubun",
+            "displayName": "PatientId",
+            "rid": "ri.NyushaIryouEncounter.patientId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NyushaIryouEncounter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1659,7 +1960,7 @@
     "RecedenDenShinsei": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1668,12 +1969,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceClaimRecord",
+          "apiName": "sanseiRecord",
           "cardinality": "ONE",
-          "displayName": "sourceClaimRecord",
+          "displayName": "sanseiRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RezeptSanseiRecord.receden-submission-for-record.RecedenDenShinsei",
+          "linkTypeRid": "ri.RezeptSanseiRecord.sansei-record-submitted-as-claim.RecedenDenShinsei",
           "objectTypeApiName": "RezeptSanseiRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "payerInstitutions",
+          "cardinality": "MANY",
+          "displayName": "payerInstitutions",
+          "linkTypeRid": "ri.RecedenDenShinsei.claim-submitted-to-payer.HoshouKikanShinsei",
+          "objectTypeApiName": "HoshouKikanShinsei",
           "status": "ACTIVE"
         }
       ],
@@ -1681,8 +1990,8 @@
         "aliases": [],
         "apiName": "RecedenDenShinsei",
         "datasources": [],
-        "description": "An electronic claim submission record (レセ電) prepared for transmission to payer institutions via online billing.",
-        "displayName": "レセ電送信記録",
+        "description": "レセ電 (electronic claim) submission record in IR/RE/HO/SY/SI/IY/TO format for online billing to payer institutions.",
+        "displayName": "Receden Den Shinsei (Electronic Claim Submission)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1691,6 +2000,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecedenDenShinsei.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimFormat",
+            "rid": "ri.RecedenDenShinsei.claimFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimStatus",
+            "rid": "ri.RecedenDenShinsei.claimStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1751,60 +2096,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorGated": {
+          "isRetryEligible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "OperatorGated",
-            "rid": "ri.RecedenDenShinsei.operatorGated",
+            "displayName": "IsRetryEligible",
+            "rid": "ri.RecedenDenShinsei.isRetryEligible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recedenShurui": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecedenShurui",
-            "rid": "ri.RecedenDenShinsei.recedenShurui",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecedenDenShinsei.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinseiKaisshi": {
+          "payerInstitutionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayerInstitutionCode",
+            "rid": "ri.RecedenDenShinsei.payerInstitutionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecedenDenShinsei.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ShinseiKaisshi",
-            "rid": "ri.RecedenDenShinsei.shinseiKaisshi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinseiShasuu": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ShinseiShasuu",
-            "rid": "ri.RecedenDenShinsei.shinseiShasuu",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinseiStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShinseiStatus",
-            "rid": "ri.RecedenDenShinsei.shinseiStatus",
+            "displayName": "SubmittedAt",
+            "rid": "ri.RecedenDenShinsei.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1845,7 +2190,7 @@
     "RezeptLineItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1854,11 +2199,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentClaimRecord",
+          "apiName": "sanseiRecord",
           "cardinality": "ONE",
-          "displayName": "parentClaimRecord",
+          "displayName": "sanseiRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RezeptSanseiRecord.rezept-record-has-line-items.RezeptLineItem",
+          "linkTypeRid": "ri.RezeptSanseiRecord.sansei-record-has-line-items.RezeptLineItem",
           "objectTypeApiName": "RezeptSanseiRecord",
           "status": "ACTIVE"
         }
@@ -1867,8 +2212,8 @@
         "aliases": [],
         "apiName": "RezeptLineItem",
         "datasources": [],
-        "description": "An individual line item within a claim record representing a single billable service, drug, or procedure.",
-        "displayName": "レセプト明細",
+        "description": "Individual billing line item (診療報酬明細) within a Sansei record, representing a specific medical procedure, drug, or service.",
+        "displayName": "Rezept Line Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1877,12 +2222,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RezeptLineItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.RezeptLineItem.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drugTenCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DrugTenCount",
+            "rid": "ri.RezeptLineItem.drugTenCount",
             "status": {
               "type": "active"
             },
@@ -1937,48 +2306,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sanseiTen": {
+          "linePoints": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "SanseiTen",
-            "rid": "ri.RezeptLineItem.sanseiTen",
+            "displayName": "LinePoints",
+            "rid": "ri.RezeptLineItem.linePoints",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinryouKaisshi": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShinryouKaisshi",
-            "rid": "ri.RezeptLineItem.shinryouKaisshi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinryouKubunCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShinryouKubunCode",
-            "rid": "ri.RezeptLineItem.shinryouKubunCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RezeptLineItem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shuuryouKaisuu": {
+          "quantity": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ShuuryouKaisuu",
-            "rid": "ri.RezeptLineItem.shuuryouKaisuu",
+            "displayName": "Quantity",
+            "rid": "ri.RezeptLineItem.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RezeptLineItem.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shishiCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShishiCode",
+            "rid": "ri.RezeptLineItem.shishiCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "UnitPrice",
+            "rid": "ri.RezeptLineItem.unitPrice",
             "status": {
               "type": "active"
             },
@@ -2008,18 +2401,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "yakuhinKubun": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "YakuhinKubun",
-            "rid": "ri.RezeptLineItem.yakuhinKubun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RezeptLineItem",
@@ -2031,7 +2412,7 @@
     "RezeptSanseiRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2040,11 +2421,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceEncounter",
+          "apiName": "encounter",
           "cardinality": "ONE",
-          "displayName": "sourceEncounter",
+          "displayName": "encounter",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NyushaIryouEncounter.encounter-has-rezept-record.RezeptSanseiRecord",
+          "linkTypeRid": "ri.NyushaIryouEncounter.encounter-has-sansei-record.RezeptSanseiRecord",
           "objectTypeApiName": "NyushaIryouEncounter",
           "status": "ACTIVE"
         },
@@ -2052,23 +2433,15 @@
           "apiName": "lineItems",
           "cardinality": "MANY",
           "displayName": "lineItems",
-          "linkTypeRid": "ri.RezeptSanseiRecord.rezept-record-has-line-items.RezeptLineItem",
+          "linkTypeRid": "ri.RezeptSanseiRecord.sansei-record-has-line-items.RezeptLineItem",
           "objectTypeApiName": "RezeptLineItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "submittedClaims",
+          "apiName": "claimSubmissions",
           "cardinality": "MANY",
-          "displayName": "submittedClaims",
-          "linkTypeRid": "ri.RezeptSanseiRecord.rezept-record-submitted-to-payer.HoshouKikanShinsei",
-          "objectTypeApiName": "HoshouKikanShinsei",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "recedenSubmissions",
-          "cardinality": "MANY",
-          "displayName": "recedenSubmissions",
-          "linkTypeRid": "ri.RezeptSanseiRecord.receden-submission-for-record.RecedenDenShinsei",
+          "displayName": "claimSubmissions",
+          "linkTypeRid": "ri.RezeptSanseiRecord.sansei-record-submitted-as-claim.RecedenDenShinsei",
           "objectTypeApiName": "RecedenDenShinsei",
           "status": "ACTIVE"
         }
@@ -2077,8 +2450,8 @@
         "aliases": [],
         "apiName": "RezeptSanseiRecord",
         "datasources": [],
-        "description": "A computed medical fee claim record containing point calculations and line items derived from encounter data.",
-        "displayName": "レセプト算定記録",
+        "description": "Computed レセプト (medical fee billing record) containing point calculations and DRG classification for a given encounter.",
+        "displayName": "Rezept Sansei (Billing Record)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2087,12 +2460,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RezeptSanseiRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.RezeptSanseiRecord.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.RezeptSanseiRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drgCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DrgCode",
+            "rid": "ri.RezeptSanseiRecord.drgCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drgPoints": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DrgPoints",
+            "rid": "ri.RezeptSanseiRecord.drgPoints",
             "status": {
               "type": "active"
             },
@@ -2147,48 +2568,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rezeptKaisshi": {
+          "isFinalized": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "RezeptKaisshi",
-            "rid": "ri.RezeptSanseiRecord.rezeptKaisshi",
+            "displayName": "IsFinalized",
+            "rid": "ri.RezeptSanseiRecord.isFinalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sanseiKubun": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SanseiKubun",
-            "rid": "ri.RezeptSanseiRecord.sanseiKubun",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RezeptSanseiRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sanseiTen": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SanseiTen",
-            "rid": "ri.RezeptSanseiRecord.sanseiTen",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinryouKubunKubun": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShinryouKubunKubun",
-            "rid": "ri.RezeptSanseiRecord.shinryouKubunKubun",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RezeptSanseiRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalPoints": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalPoints",
+            "rid": "ri.RezeptSanseiRecord.totalPoints",
             "status": {
               "type": "active"
             },
@@ -2218,18 +2639,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ValidationPassed",
-            "rid": "ri.RezeptSanseiRecord.validationPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RezeptSanseiRecord",
@@ -2237,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iryoRezeptBillingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "iryoRezeptBillingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iryo-rezept-billing-to-repository-anchor.NyushaIryouEncounter",
+          "objectTypeApiName": "NyushaIryouEncounter",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iryoRezeptBillingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "iryoRezeptBillingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iryo-rezept-billing-to-canonical-parent.NyushaIryouEncounter",
+          "objectTypeApiName": "NyushaIryouEncounter",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIryo",
-    "description": "Ontology for Japan's medical billing engine (レセプト) covering encounter ingestion, fee calculation, electronic claim generation, and payer submission workflows.",
+    "description": "Ontology for Japanese medical billing (レセプト) computation, electronic claim submission (レセ電), and payer institution management within the iryo engine.",
     "displayName": "Iryo Medical Billing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iryo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

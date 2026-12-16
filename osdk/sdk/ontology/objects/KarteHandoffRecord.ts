@@ -18,20 +18,23 @@ import type {
 export namespace KarteHandoffRecord {
   export type PropertyKeys =
     | 'atUri'
-    | 'consentCapabilityUri'
+    | 'canonicalTargetId'
     | 'consentVerified'
     | 'createdAt'
-    | 'didUri'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handoffKaisshi'
+    | 'handoffTimestamp'
+    | 'ontologyVerificationState'
+    | 'phiFreeGatePassed'
+    | 'repositoryAnchorId'
+    | 'sourceDid'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedEncounters: NyushaIryouEncounter.ObjectSet;
+    readonly encounters: NyushaIryouEncounter.ObjectSet;
   }
 
   export interface Props {
@@ -44,9 +47,9 @@ export namespace KarteHandoffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentCapabilityUri'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentCapabilityUri: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +62,6 @@ export namespace KarteHandoffRecord {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidUri'
-     */
-    readonly didUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +89,33 @@ export namespace KarteHandoffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffKaisshi'
+     *   display name: 'HandoffTimestamp'
      */
-    readonly handoffKaisshi: $PropType['timestamp'] | undefined;
+    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PhiFreeGatePassed'
+     */
+    readonly phiFreeGatePassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceDid'
+     */
+    readonly sourceDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface KarteHandoffRecord extends $ObjectTypeDefinition {
     strictProps: KarteHandoffRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KarteHandoffRecord';
-    description: 'A billing hand-off record from karute EMR containing DID/AT-URI and consent capability verification.';
-    displayName: 'カルテ受領記録';
+    description: 'Billing hand-off record from karute EMR to iryo, carrying DID/AT-URI references and consent capability verification status.';
+    displayName: 'Karute Handoff Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface KarteHandoffRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedEncounters: $ObjectMetadata.Link<NyushaIryouEncounter, true>;
+      encounters: $ObjectMetadata.Link<NyushaIryouEncounter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,9 @@ export interface KarteHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentCapabilityUri'
+       *   display name: 'CanonicalTargetId'
        */
-      consentCapabilityUri: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +203,6 @@ export interface KarteHandoffRecord extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidUri'
-       */
-      didUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +230,33 @@ export interface KarteHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffKaisshi'
+       *   display name: 'HandoffTimestamp'
        */
-      handoffKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PhiFreeGatePassed'
+       */
+      phiFreeGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceDid'
+       */
+      sourceDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

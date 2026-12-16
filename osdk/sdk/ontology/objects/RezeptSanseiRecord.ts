@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { NyushaIryouEncounter } from './NyushaIryouEncounter.js';
 import type { RezeptLineItem } from './RezeptLineItem.js';
-import type { HoshouKikanShinsei } from './HoshouKikanShinsei.js';
 import type { RecedenDenShinsei } from './RecedenDenShinsei.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,33 +19,59 @@ import type {
 
 export namespace RezeptSanseiRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
+    | 'drgCode'
+    | 'drgPoints'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rezeptKaisshi'
-    | 'sanseiKubun'
-    | 'sanseiTen'
-    | 'shinryouKubunKubun'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalPoints'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validationPassed';
+    | 'validationDigest';
 
   export interface Links {
+    readonly claimSubmissions: RecedenDenShinsei.ObjectSet;
+    readonly encounter: $SingleLinkAccessor<NyushaIryouEncounter>;
     readonly lineItems: RezeptLineItem.ObjectSet;
-    readonly recedenSubmissions: RecedenDenShinsei.ObjectSet;
-    readonly sourceEncounter: $SingleLinkAccessor<NyushaIryouEncounter>;
-    readonly submittedClaims: HoshouKikanShinsei.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrgCode'
+     */
+    readonly drgCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrgPoints'
+     */
+    readonly drgPoints: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +99,27 @@ export namespace RezeptSanseiRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RezeptKaisshi'
+     *   display name: 'IsFinalized'
      */
-    readonly rezeptKaisshi: $PropType['timestamp'] | undefined;
+    readonly isFinalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanseiKubun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sanseiKubun: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanseiTen'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sanseiTen: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinryouKubunKubun'
+     *   display name: 'TotalPoints'
      */
-    readonly shinryouKubunKubun: $PropType['string'] | undefined;
+    readonly totalPoints: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -107,12 +132,6 @@ export namespace RezeptSanseiRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationPassed'
-     */
-    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -143,8 +162,8 @@ export interface RezeptSanseiRecord extends $ObjectTypeDefinition {
     strictProps: RezeptSanseiRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RezeptSanseiRecord';
-    description: 'A computed medical fee claim record containing point calculations and line items derived from encounter data.';
-    displayName: 'レセプト算定記録';
+    description: 'Computed レセプト (medical fee billing record) containing point calculations and DRG classification for a given encounter.';
+    displayName: 'Rezept Sansei (Billing Record)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,16 +171,15 @@ export interface RezeptSanseiRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      claimSubmissions: $ObjectMetadata.Link<RecedenDenShinsei, true>;
+      encounter: $ObjectMetadata.Link<NyushaIryouEncounter, false>;
       lineItems: $ObjectMetadata.Link<RezeptLineItem, true>;
-      recedenSubmissions: $ObjectMetadata.Link<RecedenDenShinsei, true>;
-      sourceEncounter: $ObjectMetadata.Link<NyushaIryouEncounter, false>;
-      submittedClaims: $ObjectMetadata.Link<HoshouKikanShinsei, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +188,33 @@ export interface RezeptSanseiRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrgCode'
+       */
+      drgCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrgPoints'
+       */
+      drgPoints: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +242,27 @@ export interface RezeptSanseiRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RezeptKaisshi'
+       *   display name: 'IsFinalized'
        */
-      rezeptKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanseiKubun'
+       *   display name: 'OntologyVerificationState'
        */
-      sanseiKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanseiTen'
+       *   display name: 'RepositoryAnchorId'
        */
-      sanseiTen: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinryouKubunKubun'
+       *   display name: 'TotalPoints'
        */
-      shinryouKubunKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      totalPoints: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,12 +275,6 @@ export interface RezeptSanseiRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationPassed'
-       */
-      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.RezeptSanseiRecord';
     status: 'ACTIVE';

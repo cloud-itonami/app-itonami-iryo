@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RezeptSanseiRecord } from './RezeptSanseiRecord.js';
+import type { HoshouKikanShinsei } from './HoshouKikanShinsei.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,46 @@ import type {
 
 export namespace RecedenDenShinsei {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'claimFormat'
+    | 'claimStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorGated'
-    | 'recedenShurui'
-    | 'shinseiKaisshi'
-    | 'shinseiShasuu'
-    | 'shinseiStatus'
+    | 'isRetryEligible'
+    | 'ontologyVerificationState'
+    | 'payerInstitutionCode'
+    | 'repositoryAnchorId'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceClaimRecord: $SingleLinkAccessor<RezeptSanseiRecord>;
+    readonly payerInstitutions: HoshouKikanShinsei.ObjectSet;
+    readonly sanseiRecord: $SingleLinkAccessor<RezeptSanseiRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimFormat'
+     */
+    readonly claimFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimStatus'
+     */
+    readonly claimStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +91,33 @@ export namespace RecedenDenShinsei {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorGated'
+     *   display name: 'IsRetryEligible'
      */
-    readonly operatorGated: $PropType['boolean'] | undefined;
+    readonly isRetryEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecedenShurui'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recedenShurui: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiKaisshi'
+     *   display name: 'PayerInstitutionCode'
      */
-    readonly shinseiKaisshi: $PropType['timestamp'] | undefined;
+    readonly payerInstitutionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiShasuu'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shinseiShasuu: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiStatus'
+     *   display name: 'SubmittedAt'
      */
-    readonly shinseiStatus: $PropType['string'] | undefined;
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +160,8 @@ export interface RecedenDenShinsei extends $ObjectTypeDefinition {
     strictProps: RecedenDenShinsei.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RecedenDenShinsei';
-    description: 'An electronic claim submission record (レセ電) prepared for transmission to payer institutions via online billing.';
-    displayName: 'レセ電送信記録';
+    description: 'レセ電 (electronic claim) submission record in IR/RE/HO/SY/SI/IY/TO format for online billing to payer institutions.';
+    displayName: 'Receden Den Shinsei (Electronic Claim Submission)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +169,37 @@ export interface RecedenDenShinsei extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceClaimRecord: $ObjectMetadata.Link<RezeptSanseiRecord, false>;
+      payerInstitutions: $ObjectMetadata.Link<HoshouKikanShinsei, true>;
+      sanseiRecord: $ObjectMetadata.Link<RezeptSanseiRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimFormat'
+       */
+      claimFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimStatus'
+       */
+      claimStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +233,33 @@ export interface RecedenDenShinsei extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorGated'
+       *   display name: 'IsRetryEligible'
        */
-      operatorGated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRetryEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecedenShurui'
+       *   display name: 'OntologyVerificationState'
        */
-      recedenShurui: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiKaisshi'
+       *   display name: 'PayerInstitutionCode'
        */
-      shinseiKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      payerInstitutionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiShasuu'
+       *   display name: 'RepositoryAnchorId'
        */
-      shinseiShasuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiStatus'
+       *   display name: 'SubmittedAt'
        */
-      shinseiStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

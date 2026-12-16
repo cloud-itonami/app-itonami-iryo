@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RezeptSanseiRecord } from './RezeptSanseiRecord.js';
+import type { RecedenDenShinsei } from './RecedenDenShinsei.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,45 @@ import type {
 
 export namespace HoshouKikanShinsei {
   export type PropertyKeys =
+    | 'acceptsDrg'
+    | 'canonicalTargetId'
+    | 'coverageType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hoshouKikanShurui'
-    | 'shinseiKaisshi'
-    | 'shinseiKakushiki'
-    | 'shinseiStatus'
+    | 'institutionCode'
+    | 'institutionName'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receivingPayer: $SingleLinkAccessor<RezeptSanseiRecord>;
+    readonly claimSubmission: $SingleLinkAccessor<RecedenDenShinsei>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AcceptsDrg'
+     */
+    readonly acceptsDrg: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageType'
+     */
+    readonly coverageType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +89,33 @@ export namespace HoshouKikanShinsei {
     /**
      *   property status: active
      *
-     *   display name: 'HoshouKikanShurui'
+     *   display name: 'InstitutionCode'
      */
-    readonly hoshouKikanShurui: $PropType['string'] | undefined;
+    readonly institutionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiKaisshi'
+     *   display name: 'InstitutionName'
      */
-    readonly shinseiKaisshi: $PropType['timestamp'] | undefined;
+    readonly institutionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiKakushiki'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shinseiKakushiki: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinseiStatus'
+     *   display name: 'RegisteredAt'
      */
-    readonly shinseiStatus: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +158,8 @@ export interface HoshouKikanShinsei extends $ObjectTypeDefinition {
     strictProps: HoshouKikanShinsei.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HoshouKikanShinsei';
-    description: 'A payer institution (基金, 国保連, 社会保険) that receives electronic claim submissions.';
-    displayName: '保険者機関';
+    description: 'Registered payer institution (保険者) with coverage rules, claim acceptance criteria, and DRG payment policies.';
+    displayName: 'Hoshou Kikan Shinsei (Payer Institution)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,36 @@ export interface HoshouKikanShinsei extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receivingPayer: $ObjectMetadata.Link<RezeptSanseiRecord, false>;
+      claimSubmission: $ObjectMetadata.Link<RecedenDenShinsei, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AcceptsDrg'
+       */
+      acceptsDrg: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageType'
+       */
+      coverageType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +230,33 @@ export interface HoshouKikanShinsei extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoshouKikanShurui'
+       *   display name: 'InstitutionCode'
        */
-      hoshouKikanShurui: $PropertyDef<'string', 'nullable', 'single'>;
+      institutionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiKaisshi'
+       *   display name: 'InstitutionName'
        */
-      shinseiKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      institutionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiKakushiki'
+       *   display name: 'OntologyVerificationState'
        */
-      shinseiKakushiki: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinseiStatus'
+       *   display name: 'RegisteredAt'
        */
-      shinseiStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

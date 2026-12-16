@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-iryo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objNyushaIryouEncounter = defineObject({
   apiName: "NyushaIryouEncounter",
-  displayName: "入院外来診療記録",
-  pluralDisplayName: "入院外来診療記録s",
-  description: "A clinical encounter record ingested from karute EMR billing hand-off, representing a patient visit eligible for fee calculation.",
+  displayName: "Inpatient Medical Encounter",
+  pluralDisplayName: "Inpatient Medical Encounters",
+  description: "A hospitalization encounter ingested from karute EMR billing hand-off, representing the clinical episode eligible for レセプト computation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shinryouKubun: str(),
-    shinryouKaisshi: ts(),
-    byoinShusokushitsu: str(),
-    shinryouKarteId: str(),
-    phiFreeGatePassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    patientId: str(),
+    admissionDate: ts(),
+    dischargeDate: ts(),
+    bedOccupancyDays: int(),
+    consentCapabilityUri: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,70 +153,26 @@ export const objNyushaIryouEncounter = defineObject({
 
 export const objRezeptSanseiRecord = defineObject({
   apiName: "RezeptSanseiRecord",
-  displayName: "レセプト算定記録",
-  pluralDisplayName: "レセプト算定記録s",
-  description: "A computed medical fee claim record containing point calculations and line items derived from encounter data.",
+  displayName: "Rezept Sansei (Billing Record)",
+  pluralDisplayName: "Rezept Sansei (Billing Record)s",
+  description: "Computed レセプト (medical fee billing record) containing point calculations and DRG classification for a given encounter.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sanseiTen: int(),
-    sanseiKubun: str(),
-    rezeptKaisshi: ts(),
-    shinryouKubunKubun: str(),
-    validationPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRecedenDenShinsei = defineObject({
-  apiName: "RecedenDenShinsei",
-  displayName: "レセ電送信記録",
-  pluralDisplayName: "レセ電送信記録s",
-  description: "An electronic claim submission record (レセ電) prepared for transmission to payer institutions via online billing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    recedenShurui: str(),
-    shinseiShasuu: int(),
-    shinseiKaisshi: ts(),
-    shinseiStatus: str(),
-    operatorGated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHoshouKikanShinsei = defineObject({
-  apiName: "HoshouKikanShinsei",
-  displayName: "保険者機関",
-  pluralDisplayName: "保険者機関s",
-  description: "A payer institution (基金, 国保連, 社会保険) that receives electronic claim submissions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    hoshouKikanShurui: str(),
-    shinseiKakushiki: str(),
-    shinseiKaisshi: ts(),
-    shinseiStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalPoints: dbl(),
+    drgCode: str(),
+    drgPoints: dbl(),
+    computedAt: ts(),
+    isFinalized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,23 +180,80 @@ export const objHoshouKikanShinsei = defineObject({
 
 export const objRezeptLineItem = defineObject({
   apiName: "RezeptLineItem",
-  displayName: "レセプト明細",
-  pluralDisplayName: "レセプト明細s",
-  description: "An individual line item within a claim record representing a single billable service, drug, or procedure.",
+  displayName: "Rezept Line Item",
+  pluralDisplayName: "Rezept Line Items",
+  description: "Individual billing line item (診療報酬明細) within a Sansei record, representing a specific medical procedure, drug, or service.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shinryouKubunCode: str(),
-    sanseiTen: int(),
-    shinryouKaisshi: ts(),
-    yakuhinKubun: str(),
-    shuuryouKaisuu: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    shishiCode: str(),
+    linePoints: dbl(),
+    quantity: int(),
+    unitPrice: dbl(),
+    drugTenCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRecedenDenShinsei = defineObject({
+  apiName: "RecedenDenShinsei",
+  displayName: "Receden Den Shinsei (Electronic Claim Submission)",
+  pluralDisplayName: "Receden Den Shinsei (Electronic Claim Submission)s",
+  description: "レセ電 (electronic claim) submission record in IR/RE/HO/SY/SI/IY/TO format for online billing to payer institutions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    claimFormat: str(),
+    submittedAt: ts(),
+    payerInstitutionCode: str(),
+    claimStatus: str(),
+    isRetryEligible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHoshouKikanShinsei = defineObject({
+  apiName: "HoshouKikanShinsei",
+  displayName: "Hoshou Kikan Shinsei (Payer Institution)",
+  pluralDisplayName: "Hoshou Kikan Shinsei (Payer Institution)s",
+  description: "Registered payer institution (保険者) with coverage rules, claim acceptance criteria, and DRG payment policies.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    institutionCode: str(),
+    institutionName: str(),
+    coverageType: str(),
+    acceptsDrg: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,53 +261,56 @@ export const objRezeptLineItem = defineObject({
 
 export const objKarteHandoffRecord = defineObject({
   apiName: "KarteHandoffRecord",
-  displayName: "カルテ受領記録",
-  pluralDisplayName: "カルテ受領記録s",
-  description: "A billing hand-off record from karute EMR containing DID/AT-URI and consent capability verification.",
+  displayName: "Karute Handoff Record",
+  pluralDisplayName: "Karute Handoff Records",
+  description: "Billing hand-off record from karute EMR to iryo, carrying DID/AT-URI references and consent capability verification status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    didUri: str(),
+    sourceDid: str(),
     atUri: str(),
-    consentCapabilityUri: str(),
-    handoffKaisshi: ts(),
     consentVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    handoffTimestamp: ts(),
+    phiFreeGatePassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkEncounterHasRezeptRecord = defineLink({
-  apiName: "encounterHasRezeptRecord",
+export const linkEncounterHasSanseiRecord = defineLink({
+  apiName: "encounterHasSanseiRecord",
   one: {
     object: objNyushaIryouEncounter,
     metadata: {
-      apiName: "rezeptRecords",
-      displayName: "rezeptRecords",
-      pluralDisplayName: "rezeptRecords",
+      apiName: "sanseiRecords",
+      displayName: "sanseiRecords",
+      pluralDisplayName: "sanseiRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRezeptSanseiRecord,
     metadata: {
-      apiName: "sourceEncounter",
-      displayName: "sourceEncounter",
-      pluralDisplayName: "sourceEncounter",
+      apiName: "encounter",
+      displayName: "encounter",
+      pluralDisplayName: "encounter",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRezeptRecordHasLineItems = defineLink({
-  apiName: "rezeptRecordHasLineItems",
+export const linkSanseiRecordHasLineItems = defineLink({
+  apiName: "sanseiRecordHasLineItems",
   one: {
     object: objRezeptSanseiRecord,
     metadata: {
@@ -260,95 +323,141 @@ export const linkRezeptRecordHasLineItems = defineLink({
   toMany: {
     object: objRezeptLineItem,
     metadata: {
-      apiName: "parentClaimRecord",
-      displayName: "parentClaimRecord",
-      pluralDisplayName: "parentClaimRecord",
+      apiName: "sanseiRecord",
+      displayName: "sanseiRecord",
+      pluralDisplayName: "sanseiRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRezeptRecordSubmittedToPayer = defineLink({
-  apiName: "rezeptRecordSubmittedToPayer",
+export const linkSanseiRecordSubmittedAsClaim = defineLink({
+  apiName: "sanseiRecordSubmittedAsClaim",
   one: {
     object: objRezeptSanseiRecord,
     metadata: {
-      apiName: "submittedClaims",
-      displayName: "submittedClaims",
-      pluralDisplayName: "submittedClaims",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHoshouKikanShinsei,
-    metadata: {
-      apiName: "receivingPayer",
-      displayName: "receivingPayer",
-      pluralDisplayName: "receivingPayer",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHandoffProducesEncounter = defineLink({
-  apiName: "handoffProducesEncounter",
-  one: {
-    object: objKarteHandoffRecord,
-    metadata: {
-      apiName: "producedEncounters",
-      displayName: "producedEncounters",
-      pluralDisplayName: "producedEncounters",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objNyushaIryouEncounter,
-    metadata: {
-      apiName: "sourceHandoff",
-      displayName: "sourceHandoff",
-      pluralDisplayName: "sourceHandoff",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkRecedenSubmissionForRecord = defineLink({
-  apiName: "recedenSubmissionForRecord",
-  one: {
-    object: objRezeptSanseiRecord,
-    metadata: {
-      apiName: "recedenSubmissions",
-      displayName: "recedenSubmissions",
-      pluralDisplayName: "recedenSubmissions",
+      apiName: "claimSubmissions",
+      displayName: "claimSubmissions",
+      pluralDisplayName: "claimSubmissions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRecedenDenShinsei,
     metadata: {
-      apiName: "sourceClaimRecord",
-      displayName: "sourceClaimRecord",
-      pluralDisplayName: "sourceClaimRecord",
+      apiName: "sanseiRecord",
+      displayName: "sanseiRecord",
+      pluralDisplayName: "sanseiRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkClaimSubmittedToPayer = defineLink({
+  apiName: "claimSubmittedToPayer",
+  one: {
+    object: objRecedenDenShinsei,
+    metadata: {
+      apiName: "payerInstitutions",
+      displayName: "payerInstitutions",
+      pluralDisplayName: "payerInstitutions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHoshouKikanShinsei,
+    metadata: {
+      apiName: "claimSubmission",
+      displayName: "claimSubmission",
+      pluralDisplayName: "claimSubmission",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkHandoffProducedEncounter = defineLink({
+  apiName: "handoffProducedEncounter",
+  one: {
+    object: objKarteHandoffRecord,
+    metadata: {
+      apiName: "encounters",
+      displayName: "encounters",
+      pluralDisplayName: "encounters",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNyushaIryouEncounter,
+    metadata: {
+      apiName: "handoffRecord",
+      displayName: "handoffRecord",
+      pluralDisplayName: "handoffRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iryoRezeptBillingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "iryoRezeptBillingGovernedRecords",
+      displayName: "iryoRezeptBillingGovernedRecords",
+      pluralDisplayName: "iryoRezeptBillingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNyushaIryouEncounter,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "iryoRezeptBillingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "iryoRezeptBillingDomainItems",
+      displayName: "iryoRezeptBillingDomainItems",
+      pluralDisplayName: "iryoRezeptBillingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNyushaIryouEncounter,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestBillingEncounter = defineCreateObjectAction({
   objectType: objNyushaIryouEncounter,
   apiName: "ingest-billing-encounter",
-  displayName: "請求受理",
-  description: "Ingest a billing hand-off from karute EMR, validate PHI-free gate and create an encounter record.",
+  displayName: "Ingest Billing Encounter",
+  description: "Ingest a new billing encounter from karute EMR hand-off, validating PHI-free gate and consent capability before creating the encounter record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shinryouKubun: reqStr(),
-    shinryouKaisshi: reqTs(),
-    byoinShusokushitsu: reqStr(),
+    patientId: reqStr(),
+    admissionDate: reqTs(),
+    dischargeDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,14 +469,14 @@ export const actionIngestBillingEncounter = defineCreateObjectAction({
 export const actionComputeRezeptPoints = defineCreateObjectAction({
   objectType: objRezeptSanseiRecord,
   apiName: "compute-rezept-points",
-  displayName: "レセプト算定",
-  description: "Calculate medical fee points for an encounter using the rezept cell engine.",
+  displayName: "Compute Rezept Points",
+  description: "Compute medical fee points (点数) for a billing record by aggregating line items and applying DRG classification rules.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sanseiTen: reqInt(),
-    sanseiKubun: reqStr(),
-    rezeptKaisshi: reqTs(),
+    totalPoints: reqDbl(),
+    drgCode: reqStr(),
+    drgPoints: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,33 +488,14 @@ export const actionComputeRezeptPoints = defineCreateObjectAction({
 export const actionGenerateRecedenClaim = defineCreateObjectAction({
   objectType: objRecedenDenShinsei,
   apiName: "generate-receden-claim",
-  displayName: "レセ電生成",
-  description: "Generate an electronic claim (レセ電) from a validated claim record for online submission.",
+  displayName: "Generate Receden Claim",
+  description: "Generate an electronic claim (レセ電) in the specified format (IR/RE/HO/SY/SI/IY/TO) from a finalized Sansei record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    recedenShurui: reqStr(),
-    shinseiShasuu: reqInt(),
-    shinseiKaisshi: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitDrgClaim = defineCreateObjectAction({
-  objectType: objRecedenDenShinsei,
-  apiName: "submit-drg-claim",
-  displayName: "DRG請求送信",
-  description: "Submit a DRG claim to the payer institution via operator-gated transmission.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    recedenShurui: reqStr(),
-    shinseiShasuu: reqInt(),
-    shinseiKaisshi: reqTs(),
+    claimFormat: reqStr(),
+    submittedAt: reqTs(),
+    payerInstitutionCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,14 +507,14 @@ export const actionSubmitDrgClaim = defineCreateObjectAction({
 export const actionValidateClaimConsistency = defineCreateObjectAction({
   objectType: objRezeptSanseiRecord,
   apiName: "validate-claim-consistency",
-  displayName: "算定整合性検証",
-  description: "Run validate cell checks to confirm billing consistency before submission.",
+  displayName: "Validate Claim Consistency",
+  description: "Run算定整合性 checks on a billing record to ensure point calculations, DRG codes, and line items are internally consistent.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sanseiTen: reqInt(),
-    sanseiKubun: reqStr(),
-    rezeptKaisshi: reqTs(),
+    totalPoints: reqDbl(),
+    drgCode: reqStr(),
+    drgPoints: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -436,14 +526,33 @@ export const actionValidateClaimConsistency = defineCreateObjectAction({
 export const actionRegisterPayerInstitution = defineCreateObjectAction({
   objectType: objHoshouKikanShinsei,
   apiName: "register-payer-institution",
-  displayName: "保険者機関登録",
-  description: "Register a new payer institution (基金/国保連) for claim submission routing.",
+  displayName: "Register Payer Institution",
+  description: "Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    hoshouKikanShurui: reqStr(),
-    shinseiKakushiki: reqStr(),
-    shinseiKaisshi: reqTs(),
+    institutionCode: reqStr(),
+    institutionName: reqStr(),
+    coverageType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitDrgClaim = defineCreateObjectAction({
+  objectType: objRecedenDenShinsei,
+  apiName: "submit-drg-claim",
+  displayName: "Submit DRG Claim",
+  description: "Submit a DRG-based claim to the designated payer institution, updating claim status and triggering retry logic if needed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    claimFormat: reqStr(),
+    submittedAt: reqTs(),
+    payerInstitutionCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
