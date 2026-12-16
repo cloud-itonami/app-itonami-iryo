@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RezeptSanseiRecord } from './RezeptSanseiRecord.js';
 import type { KarteHandoffRecord } from './KarteHandoffRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,66 @@ import type {
 
 export namespace NyushaIryouEncounter {
   export type PropertyKeys =
-    | 'byoinShusokushitsu'
+    | 'admissionDate'
+    | 'bedOccupancyDays'
+    | 'canonicalTargetId'
+    | 'consentCapabilityUri'
     | 'createdAt'
+    | 'dischargeDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'phiFreeGatePassed'
-    | 'shinryouKaisshi'
-    | 'shinryouKarteId'
-    | 'shinryouKubun'
+    | 'ontologyVerificationState'
+    | 'patientId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rezeptRecords: RezeptSanseiRecord.ObjectSet;
-    readonly sourceHandoff: $SingleLinkAccessor<KarteHandoffRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly handoffRecord: $SingleLinkAccessor<KarteHandoffRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sanseiRecords: RezeptSanseiRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ByoinShusokushitsu'
+     *   display name: 'AdmissionDate'
      */
-    readonly byoinShusokushitsu: $PropType['string'] | undefined;
+    readonly admissionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BedOccupancyDays'
+     */
+    readonly bedOccupancyDays: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentCapabilityUri'
+     */
+    readonly consentCapabilityUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DischargeDate'
+     */
+    readonly dischargeDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +107,21 @@ export namespace NyushaIryouEncounter {
     /**
      *   property status: active
      *
-     *   display name: 'PhiFreeGatePassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phiFreeGatePassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinryouKaisshi'
+     *   display name: 'PatientId'
      */
-    readonly shinryouKaisshi: $PropType['timestamp'] | undefined;
+    readonly patientId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinryouKarteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shinryouKarteId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShinryouKubun'
-     */
-    readonly shinryouKubun: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +164,8 @@ export interface NyushaIryouEncounter extends $ObjectTypeDefinition {
     strictProps: NyushaIryouEncounter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NyushaIryouEncounter';
-    description: 'A clinical encounter record ingested from karute EMR billing hand-off, representing a patient visit eligible for fee calculation.';
-    displayName: '入院外来診療記録';
+    description: 'A hospitalization encounter ingested from karute EMR billing hand-off, representing the clinical episode eligible for レセプト computation.';
+    displayName: 'Inpatient Medical Encounter';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +173,16 @@ export interface NyushaIryouEncounter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rezeptRecords: $ObjectMetadata.Link<RezeptSanseiRecord, true>;
-      sourceHandoff: $ObjectMetadata.Link<KarteHandoffRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      handoffRecord: $ObjectMetadata.Link<KarteHandoffRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sanseiRecords: $ObjectMetadata.Link<RezeptSanseiRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +191,39 @@ export interface NyushaIryouEncounter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ByoinShusokushitsu'
+       *   display name: 'AdmissionDate'
        */
-      byoinShusokushitsu: $PropertyDef<'string', 'nullable', 'single'>;
+      admissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BedOccupancyDays'
+       */
+      bedOccupancyDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentCapabilityUri'
+       */
+      consentCapabilityUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DischargeDate'
+       */
+      dischargeDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +251,21 @@ export interface NyushaIryouEncounter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhiFreeGatePassed'
+       *   display name: 'OntologyVerificationState'
        */
-      phiFreeGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinryouKaisshi'
+       *   display name: 'PatientId'
        */
-      shinryouKaisshi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      patientId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinryouKarteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shinryouKarteId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShinryouKubun'
-       */
-      shinryouKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

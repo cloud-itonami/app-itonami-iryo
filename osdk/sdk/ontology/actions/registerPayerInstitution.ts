@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPayerInstitution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acceptsDrg: {
+      displayName: 'AcceptsDrg';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageType: {
+      displayName: 'CoverageType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +59,32 @@ export namespace registerPayerInstitution {
       nullable: false;
       type: 'string';
     };
-    hoshouKikanShurui: {
-      displayName: 'HoshouKikanShurui';
+    institutionCode: {
+      displayName: 'InstitutionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    shinseiKaisshi: {
-      displayName: 'ShinseiKaisshi';
+    institutionName: {
+      displayName: 'InstitutionName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
-    shinseiKakushiki: {
-      displayName: 'ShinseiKakushiki';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shinseiStatus: {
-      displayName: 'ShinseiStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,9 +104,15 @@ export namespace registerPayerInstitution {
   };
 
   /**
-   * Register a new payer institution (基金/国保連) for claim submission routing.
+   * Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.
    */
   export interface Params {
+    readonly acceptsDrg?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageType: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +123,15 @@ export namespace registerPayerInstitution {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hoshouKikanShurui: ActionParam.PrimitiveType<'string'>;
+    readonly institutionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly shinseiKaisshi: ActionParam.PrimitiveType<'timestamp'>;
+    readonly institutionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly shinseiKakushiki: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shinseiStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerPayerInstitution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new payer institution (基金/国保連) for claim submission routing.
+     * Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPayerInstitution.Params,
@@ -124,29 +156,33 @@ export namespace registerPayerInstitution {
 }
 
 /**
- * Register a new payer institution (基金/国保連) for claim submission routing.
+ * Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [acceptsDrg]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} coverageType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hoshouKikanShurui
- * @param {ActionParam.PrimitiveType<"timestamp">} shinseiKaisshi
- * @param {ActionParam.PrimitiveType<"string">} shinseiKakushiki
- * @param {ActionParam.PrimitiveType<"string">} [shinseiStatus]
+ * @param {ActionParam.PrimitiveType<"string">} institutionCode
+ * @param {ActionParam.PrimitiveType<"string">} institutionName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPayerInstitution extends ActionDefinition<registerPayerInstitution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPayerInstitution';
-    description: 'Register a new payer institution (基金/国保連) for claim submission routing.';
-    displayName: '保険者機関登録';
+    description: 'Register a new payer institution (保険者) with coverage rules and DRG acceptance configuration.';
+    displayName: 'Register Payer Institution';
     modifiedEntities: {
       HoshouKikanShinsei: {
         created: true;
